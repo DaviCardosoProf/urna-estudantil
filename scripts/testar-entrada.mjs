@@ -67,6 +67,9 @@ async function visit(browser, mobile) {
   await expect(link('Simular votação')).toHaveAttribute('href', '/urna/teste');
   await capture(page, 'entrada' + suffix);
   await expect(link('Testar equipamento')).toHaveAttribute('href', '/validacao');
+  if (!mobile) {
+    await expect(link('Testar equipamento')).toHaveText('Testar equipamento', { useInnerText: true });
+  }
   const button = (name) => page.getByRole('button', { name, exact: true });
   const dialog = page.getByRole('dialog');
   await expect(page.locator('main img')).toHaveJSProperty('complete', true);

@@ -84,7 +84,7 @@
           title="Testar equipamento"
           aria-label="Testar equipamento"
         >
-          <MonitorCheck size={20} /><span>Testar<span> equipamento</span></span>
+          <MonitorCheck size={20} /><span>Testar<span>{' '}equipamento</span></span>
         </a>
         <button
           class="tool"
