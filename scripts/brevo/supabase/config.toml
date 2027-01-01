@@ -1,0 +1,15 @@
+# Aplicado antes do modelo. Valores sensíveis vêm do processo de configuração.
+project_id = "urna-estudantil"
+
+[auth.email.smtp]
+enabled = true
+host = "smtp-relay.brevo.com"
+port = 587
+user = "env(URNA_BREVO_LOGIN)"
+pass = "env(URNA_BREVO_KEY)"
+admin_email = "env(URNA_BREVO_FROM)"
+sender_name = "Urna Estudantil"
+
+[auth.rate_limit]
+# Limite inicial da Urna. Preserva o intervalo por destinatário do Supabase.
+email_sent = 10

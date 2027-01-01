@@ -1,0 +1,15 @@
+# Projeto oficial. Cadastro público com confirmação de e-mail.
+project_id = "urna-estudantil"
+
+[auth]
+enable_signup = true
+minimum_password_length = 12
+site_url = "https://urna-estudantil-oficial.vercel.app"
+additional_redirect_urls = ["https://urna-estudantil-oficial.vercel.app/auth/confirmar"]
+
+[auth.email]
+enable_confirmations = true
+
+[auth.email.template.confirmation]
+subject = "Seu código de confirmação da Urna Estudantil"
+content_path = "./supabase/templates/confirmation.html"

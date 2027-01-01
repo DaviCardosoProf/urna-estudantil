@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 222" fill="none">
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1">
+      <stop stop-color="#c8cfff"/><stop offset="1" stop-color="#8892f2"/>
+    </linearGradient>
+    <linearGradient id="trees" x2=".4" y2="1">
+      <stop stop-color="#4cc1c9"/><stop offset="1" stop-color="#2860a6"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="1" y2=".8">
+      <stop stop-color="#303d9b"/><stop offset="1" stop-color="#5562c6"/>
+    </linearGradient>
+    <g id="window">
+      <rect width="17" height="23" rx="1" fill="url(#glass)"/>
+      <path stroke="#b7cdff" stroke-width="1.4" d="M8.5 0v23M0 7.5h17"/>
+      <path stroke="#e6ecff" stroke-width="2.5" d="M-2 23h21"/>
+    </g>
+    <g id="row">
+      <use href="#window"/><use href="#window" x="28"/><use href="#window" x="56"/>
+    </g>
+    <g id="wing">
+      <path fill="url(#wall)" d="M83 111h108v77H83z"/>
+      <path fill="#4f59bb" d="m77 110 12-17h98v17z"/>
+      <path stroke="#a2abff" stroke-width="3" d="M89 93h98"/>
+      <path fill="#5051b1" d="M83 111h101v6H83zm0 68h101v9H83z"/>
+      <path stroke="#d9dfff" stroke-width="4" d="M76 110h109"/>
+      <use href="#row" x="99" y="121"/><use href="#row" x="99" y="153"/>
+      <path stroke="#7c82df" stroke-width="2" d="M83 148h102"/>
+      <path fill="#3d439f" opacity=".38" d="M163 113h20v74h-8z"/>
+    </g>
+    <g id="tree">
+      <path fill="url(#trees)" d="M0 77c-14 0-20-10-17-25S-9 0 0 0s14 37 17 52-3 25-17 25Z"/>
+      <path stroke="#254385" stroke-width="2.5" stroke-linecap="round" d="M0 95V29m0 30 9-10M0 68l-11-12"/>
+    </g>
+    <g id="pillar">
+      <path fill="#ecedff" d="M0 110h16v5H0zm0 65h16v6H0z"/>
+      <path fill="url(#wall)" d="M3 115h10v60H3z"/>
+      <path fill="#dbe0ff" d="M3 115h4v60H3z"/>
+    </g>
+    <path id="bird" stroke="#c4cfff" stroke-width="2" stroke-linecap="round" d="M0 0q6 0 9 6 2-7 9-8"/>
+    <path id="bush" fill="#25317e" d="M0 0v-24q13-5 22 8 19-24 35 1Q74-29 87-8q23-11 33 8z"/>
+  </defs>
+  <g opacity=".8">
+    <use href="#bird" x="91" y="49"/><use href="#bird" transform="translate(118 38) scale(.68)"/>
+    <use href="#bird" transform="translate(365 51) scale(.8)"/>
+    <path fill="#868bf1" opacity=".35" d="M0 87q60 5 161 84h183q73-69 136-83v134H0z"/>
+    <path fill="#747cf3" opacity=".45" d="M0 134q57-18 148 32h212q52-37 120-43v99H0z"/>
+  </g>
+  <path fill="#252c7a" d="M0 184h480v38H0z"/>
+  <use href="#wing"/><use href="#wing" transform="translate(480) scale(-1 1)"/>
+  <path stroke="#d7deff" stroke-width="3" d="M240 58V13"/>
+  <path fill="#77e7e0" d="M241 15c15-8 21 9 40 1v22c-18 8-26-10-40-1z"/>
+  <path fill="#7179db" d="M178 105h124v79H178z"/>
+  <path fill="#4249ac" d="M178 105h124v16H178z"/>
+  <path fill="url(#wall)" d="m170 99 70-42 70 42v11H170z"/>
+  <path fill="#555dc4" d="m192 97 48-29 48 29z"/>
+  <path stroke="#ecefff" stroke-linejoin="round" stroke-width="6" d="m163 102 77-47 77 47m-151 1h148"/>
+  <circle cx="240" cy="84" r="12" fill="#f3f7ff"/>
+  <path stroke="#4146a4" stroke-width="2.3" stroke-linecap="round" d="M240 76v8l5 3"/>
+  <use href="#pillar" x="180"/><use href="#pillar" x="201"/>
+  <use href="#pillar" x="263"/><use href="#pillar" x="284"/>
+  <path fill="#323e94" stroke="#b5bbff" stroke-width="3" d="M222 182v-35a18 18 0 0 1 36 0v35"/>
+  <path fill="#6bc5d8" d="M226 150h12v22h-12zm16 0h12v22h-12z"/>
+  <path fill="#5057b8" d="M169 181h142v12H169z"/>
+  <path stroke="#d3d7ff" stroke-width="3" d="M177 182h126m-130 5h134m-138 5h142"/>
+  <path fill="#6874d0" d="M185 194h110l48 28H137z"/>
+  <path fill="#858ee8" d="M196 194h88l37 28H159z"/>
+  <use href="#tree" x="50" y="84"/><use href="#tree" transform="translate(78 125) scale(.69)"/>
+  <use href="#tree" transform="translate(416 99) scale(.9)"/><use href="#tree" x="449" y="75"/>
+  <use href="#bush" y="190"/><use href="#bush" transform="translate(480 191) scale(-1 1)"/>
+  <path fill="#1c2365" d="M0 178q16-9 28 5 19-19 36 4 25-14 50 11 18-1 29 13l-26 11H0zm480-3q-17-7-32 7-22-18-41 6-14-6-30 5-21 3-33 17l25 12h111z"/>
+</svg>
