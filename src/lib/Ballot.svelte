@@ -509,7 +509,7 @@
   }
   h1 {
     font-size: clamp(28px, 4vw, 42px);
-    letter-spacing: -0.05em;
+    letter-spacing: -0.035em;
   }
   .content h1 {
     font-size: clamp(26px, 3.4vw, 35px);
@@ -544,6 +544,20 @@
         opacity: 0.2;
         transform: translateY(6px);
       }
+    }
+  }
+  @media (max-height: 480px) and (orientation: landscape) {
+    .art {
+      display: none;
+    }
+    main.wideBallot {
+      padding-block: 6px;
+    }
+    .content {
+      padding: 14px 20px;
+    }
+    .election {
+      margin-bottom: 8px;
     }
   }
 </style>

@@ -51,7 +51,10 @@
   async function expand(show: boolean) {
     zoom = show;
     await tick();
-    region.scrollTo(0, 0);
+    region.scrollTo(
+      show ? (region.scrollWidth - region.clientWidth) / 2 : 0,
+      show ? (region.scrollHeight - region.clientHeight) / 2 : 0,
+    );
     if (!show) preview.focus({ preventScroll: true });
   }
   function key(event: KeyboardEvent) {
@@ -441,10 +444,11 @@
       height: 34px;
     }
     .zoom .preview {
+      justify-self: start;
       max-width: none;
     }
-    .zoom span {
-      top: calc(3dvh + 72px);
+    .zoom .preview span {
+      top: calc((100dvh - min(810px, 96dvh)) / 2 + 78px);
       right: 6vw;
     }
     .label {
@@ -465,8 +469,8 @@
       padding: 11px;
     }
     footer {
-      padding: 10px 12px;
-      gap: 4px;
+      padding: 10px clamp(8px, 2.5vw, 12px);
+      gap: 3px;
     }
     .next,
     .prev {
@@ -478,7 +482,7 @@
       display: none;
     }
     .dots button {
-      width: clamp(20px, 6.6vw, 32px);
+      width: clamp(24px, 7.6vw, 35px);
     }
   }
   @media (max-width: 760px) and (max-height: 720px) and (orientation: portrait) {
@@ -510,7 +514,7 @@
       padding-block: 6px;
     }
   }
-  @media (max-height: 550px) and (orientation: landscape) {
+  @media (min-width: 500px) and (max-height: 550px) and (orientation: landscape) {
     header {
       display: flex;
       padding: 5px 14px;

@@ -62,6 +62,7 @@
         </div>
         <form
           method="POST"
+          class={{ paired: !initialEmail }}
           aria-busy={busy}
           {@attach enhance(({ cancel }) => {
             if (busy) return cancel();
@@ -161,6 +162,7 @@
         {/if}
         <form
           method="POST"
+          class="paired"
           aria-busy={busy}
           {@attach enhance(({ cancel }) => {
             if (busy) return cancel();
@@ -501,6 +503,52 @@
     }
     .wide {
       margin-top: 18px;
+    }
+  }
+  @media (max-height: 480px) and (orientation: landscape) {
+    .access-card {
+      display: block;
+      max-width: 620px;
+    }
+    .illustration,
+    .mail-icon,
+    .kicker {
+      display: none;
+    }
+    section {
+      padding: 16px 24px;
+    }
+    h1,
+    .notice h1 {
+      font-size: 1.45rem;
+    }
+    section > form,
+    .wide,
+    label {
+      margin-top: 10px;
+    }
+    .prompt,
+    .help {
+      margin-top: 4px;
+    }
+    .field {
+      height: 46px;
+    }
+  }
+  @media (min-width: 560px) and (max-height: 480px) and (orientation: landscape) {
+    .paired {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: end;
+      column-gap: 14px;
+      margin-top: 0;
+    }
+    .paired .field {
+      grid-row: 2;
+    }
+    .paired .wide,
+    .paired .alert {
+      grid-column: 1 / -1;
     }
   }
 </style>

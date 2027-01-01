@@ -23,7 +23,14 @@
   import StudentFields from '../../../../lib/StudentFields.svelte';
   import Dialog from '../../../../lib/Dialog.svelte';
   import ImportSheet from '../../../../lib/ImportSheet.svelte';
-  import { blank, fields, matches, type Student, type Entry } from '../../../../lib/students';
+  import {
+    blank,
+    fields,
+    matches,
+    studentDetails,
+    type Student,
+    type Entry,
+  } from '../../../../lib/students';
   import type { RosterCommand } from '../../../../lib/server/roster';
   import type { PageProps } from './$types';
   let { data }: PageProps = $props();
@@ -341,9 +348,7 @@
               <span class="avatar" aria-hidden="true">{s.name[0].toUpperCase()}</span>
               <span>
                 <strong>{s.name}</strong><small>
-                  {s.classroom}{s.call_no ? ' · Nº ' + s.call_no : ''}{s.registration
-                    ? ' · RA ' + s.registration
-                    : ''}
+                  {studentDetails(s)}
                 </small>
               </span>
             </span>

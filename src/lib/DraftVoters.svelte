@@ -10,7 +10,7 @@
     GraduationCap,
     ArrowRight,
   } from '@lucide/svelte';
-  import { matches, type Entry } from './students';
+  import { matches, studentDetails, type Entry } from './students';
   function voterLabel(v: Entry) {
     return [
       v.name,
@@ -145,9 +145,7 @@
       <div class="row">
         <div class="grow">
           <strong>{v.name}</strong><small>
-            {v.classroom}{v.call_no ? ' · Nº ' + v.call_no : ''}{v.registration
-              ? ' · RA ' + v.registration
-              : ''}
+            {studentDetails(v)}
             {#if v.override !== undefined}
               · Exceção{:else if !v.inClass}
               · Turma fora da lista{/if}

@@ -169,7 +169,7 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          Davi Cardoso <ArrowUpRight size={15} />
+          Davi Cardoso
         </a>, professor de Matemática.
       </p>
       <div class="sources">
@@ -305,7 +305,7 @@
     font-size: clamp(2.15rem, min(4.72vw, 9.7svh), 4.8rem);
     font-weight: 830;
     line-height: 1.06;
-    letter-spacing: -0.052em;
+    letter-spacing: -0.04em;
     margin: clamp(15px, 2.65svh, 30px) 0 0;
   }
   h1 span {
@@ -324,7 +324,7 @@
     place-items: center;
   }
   .art img {
-    width: 105%;
+    width: 100%;
     max-width: min(79svh, 690px);
     height: auto;
   }
@@ -416,7 +416,8 @@
   }
   .sources {
     display: flex;
-    gap: 25px;
+    flex-wrap: wrap;
+    gap: 4px 25px;
     margin-top: 16px;
   }
   .sources a {
@@ -622,7 +623,28 @@
       display: none;
     }
   }
-  @media (min-width: 560px) and (max-height: 480px) and (orientation: landscape) {
+  @media (max-width: 559px) and (max-height: 480px) and (orientation: landscape) {
+    .art {
+      display: none;
+    }
+    main {
+      grid-template-areas: 'intro' 'actions';
+      grid-template-rows: auto auto;
+      padding-block: 8px;
+    }
+    .invitation {
+      margin: 6px 0 10px;
+    }
+    .vote,
+    .secondary {
+      min-height: 42px;
+      padding-block: 6px;
+    }
+    .privacy {
+      margin-top: 8px;
+    }
+  }
+  @media (min-width: 560px) and (max-height: 550px) and (orientation: landscape) {
     .bar {
       min-height: 46px;
     }

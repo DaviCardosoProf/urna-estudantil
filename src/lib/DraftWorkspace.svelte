@@ -685,6 +685,16 @@
     min-height: 38px;
   }
 
+  @media (max-height: 480px) and (orientation: landscape) {
+    .simulation {
+      min-height: 0;
+      padding: 7px 10px;
+    }
+    .preview-tools {
+      padding-block: 3px;
+    }
+  }
+
   @media (max-width: 560px) {
     .workspace {
       margin-top: 20px;

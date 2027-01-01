@@ -215,17 +215,19 @@ export async function testBallot(browser, origin, owner, output) {
     [1280, 800],
     [1024, 650],
     [740, 380],
+    [640, 360],
+    [568, 320],
     [390, 740],
     [320, 568],
   ]) {
     await resize(kiosk, w, h);
-    await inspectGrid(kiosk, 5, w > 680 ? 3 : 2);
+    await inspectGrid(kiosk, 5, w >= 568 ? 3 : 2);
     const bounds = await kiosk.locator('.slates').boundingBox();
     expect(bounds.width).toBeGreaterThan(Math.min(w * 0.85, 790));
-    if (h >= 568)
-      expect(await kiosk.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
-        h + 1,
-      );
+    expect(await kiosk.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
+      h + 1,
+    );
+    await expect(button(kiosk, 'Cancelar voto')).toBeInViewport({ ratio: 1 });
     await shot(kiosk, 'urna-' + w);
   }
   await resize(kiosk, 1280, 800);

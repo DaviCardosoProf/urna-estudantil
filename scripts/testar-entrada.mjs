@@ -89,6 +89,11 @@ async function visit(browser, mobile) {
   await capture(page, 'como-votar' + suffix);
   await button('Ampliar imagem').click();
   await expect(button('Reduzir imagem')).toBeVisible();
+  const centerOffset = await dialog.locator('img').evaluate((image) => {
+    const rect = image.getBoundingClientRect();
+    return Math.abs(rect.x + rect.width / 2 - window.innerWidth / 2);
+  });
+  expect(centerOffset).toBeLessThan(2);
   await page.keyboard.press('Escape');
   await expect(button('Ampliar imagem')).toBeVisible();
   for (let n = 2; n <= 4; n++) {
@@ -142,6 +147,9 @@ async function visit(browser, mobile) {
   if (mobile) {
     for (const [width, height] of [
       [320, 568],
+      [480, 320],
+      [568, 320],
+      [720, 500],
       [650, 700],
       [768, 1024],
       [801, 740],
@@ -150,6 +158,8 @@ async function visit(browser, mobile) {
       await page.setViewportSize({ width, height });
       await home();
       await capture(page, 'entrada-' + width);
+      await expect(admin).toBeInViewport({ ratio: 1 });
+      await expect(button('Como usar')).toBeInViewport({ ratio: 1 });
       await admin.tap();
       await expect(page.locator('#senha')).toBeVisible();
       await capture(page, 'acesso-' + width);

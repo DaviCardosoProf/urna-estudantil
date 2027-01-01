@@ -11,7 +11,7 @@
   } from '@lucide/svelte';
   import { onMount, tick } from 'svelte';
   import { byClass, type Presence, type ReportRound } from './reports';
-  import { indexRoll } from './students';
+  import { indexRoll, studentDetails } from './students';
   import Turnout from './Turnout.svelte';
   import { participationLabel, deviceUrl, type RollRow, type Station } from './polling';
   let {
@@ -252,9 +252,7 @@
     <div class="row">
       <div class="grow">
         <strong>{s.name}</strong><small>
-          {s.classroom}{s.call_no ? ' · Nº ' + s.call_no : ''}{s.registration
-            ? ' · RA ' + s.registration
-            : ''}
+          {studentDetails(s)}
         </small>
       </div>
       {#if readonly || !('id' in s)}<small>
@@ -385,7 +383,7 @@
   }
   @container (max-width:420px) {
     .classes button {
-      grid-template-columns: 1fr auto 60px;
+      grid-template-columns: 1fr auto auto;
       padding: 10px 3px;
     }
     .rail {
@@ -461,6 +459,26 @@
     }
     .detail {
       display: none;
+    }
+  }
+  @container (max-width: 420px) {
+    .row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      row-gap: 3px;
+      padding-block: 12px;
+    }
+    .row .grow {
+      display: contents;
+    }
+    .grow small {
+      grid-column: 1 / -1;
+      margin-top: 0;
+    }
+    .row > button,
+    .row > small {
+      grid-area: 1 / 2;
+      margin-top: 0;
     }
   }
 </style>

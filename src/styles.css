@@ -114,17 +114,17 @@ h2 {
   line-height: 1.17;
 }
 .brand {
-  gap: 0.18em;
+  gap: 0.25em;
   font-weight: 780;
   font-size: clamp(16px, 1.8vw, 21px);
   line-height: 1.12;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.035em;
   white-space: nowrap;
 }
 .brand img {
   width: 1.65em;
   height: auto;
-  margin-right: 0.15em;
+  margin-right: 0.08em;
 }
 .brand span {
   color: var(--accent);
@@ -517,6 +517,8 @@ dialog {
 dialog {
   color: var(--ink);
   width: min(485px, 94vw);
+  max-width: 94vw;
+  overscroll-behavior: contain;
   padding: 27px;
   max-height: 90svh;
   background-color: white;

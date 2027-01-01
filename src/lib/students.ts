@@ -43,6 +43,12 @@ export function validate(r: Entry, required: boolean) {
   if (r.call_no && (!/^\d{1,4}$/.test(r.call_no) || Number(r.call_no) < 1))
     return 'Use de 1 a 4 algarismos na chamada, a partir de 1.';
 }
+// Permite quebrar a linha entre os campos, mantendo cada rótulo com seu número.
+export function studentDetails({ classroom, call_no, registration }: Entry) {
+  return [classroom, call_no && 'Nº\u00a0' + call_no, registration && 'RA\u00a0' + registration]
+    .filter(Boolean)
+    .join(' ·\u00a0');
+}
 export function searchText(s: Entry) {
   return fold([s.name, s.classroom, s.registration, s.call_no].join(' '));
 }

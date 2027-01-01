@@ -189,7 +189,7 @@
     font-size: clamp(1.65rem, 5.7cqw, 3rem);
     font-weight: 790;
     line-height: 1.1;
-    letter-spacing: -0.052em;
+    letter-spacing: -0.035em;
     margin: 0 0 clamp(16px, 3.4svh, 27px);
     text-wrap: balance;
     outline: none;
@@ -225,7 +225,7 @@
   .solo .slate:only-child {
     grid-column: 1;
   }
-  @container (min-width:590px) {
+  @container (min-width:520px) {
     .slates.triple {
       grid-template-columns: repeat(6, minmax(0, 1fr));
     }
@@ -572,6 +572,84 @@
     }
     .multirow .number {
       margin: 4px 0 2px;
+    }
+  }
+  @media (max-height: 480px) and (orientation: landscape) {
+    .caption {
+      font-size: 0.68rem;
+      margin-bottom: 3px;
+    }
+    h1,
+    .approval h1,
+    .multirow h1,
+    .review h1 {
+      font-size: 1.32rem;
+      margin-bottom: 7px;
+    }
+    .slates,
+    .multirow .slates {
+      gap: 6px;
+      --badge: clamp(34px, 10svh, 46px);
+    }
+    .slate,
+    .multirow .slate,
+    .approval .slate {
+      flex-direction: row;
+      gap: 8px;
+      min-height: clamp(52px, 16svh, 74px);
+      padding: 5px 7px;
+      border-radius: 13px;
+    }
+    .slate:has(.number) {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      align-content: center;
+      gap: 2px 8px;
+      text-align: left;
+    }
+    .slate :global(.seal) {
+      grid-row: 1 / 3;
+    }
+    .slate .number {
+      margin: 0;
+      font-size: 0.64rem;
+    }
+    .slate strong {
+      font-size: clamp(0.9rem, 2.3cqw, 1.1rem);
+      letter-spacing: -0.02em;
+    }
+    .approval .slate > :global(svg) {
+      margin: 0;
+      width: 30px;
+      height: 30px;
+    }
+    .options,
+    .multirow .options {
+      margin-top: 6px;
+    }
+    .options button,
+    .multirow .options button {
+      min-height: 44px;
+      padding-block: 6px;
+    }
+    .subject {
+      margin: 4px auto;
+    }
+    .chosen {
+      --badge: 48px;
+      min-height: 106px;
+      padding-block: 10px;
+    }
+    .chosen strong {
+      font-size: 1.18rem;
+    }
+    footer,
+    .multirow footer {
+      margin-top: 3px;
+    }
+    .review footer {
+      margin-top: 9px;
     }
   }
   @media (prefers-reduced-motion: reduce) {
