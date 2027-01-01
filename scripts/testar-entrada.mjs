@@ -52,12 +52,12 @@ async function visit(browser, mobile) {
   page.setDefaultTimeout(10000);
   page.on('pageerror', (error) => errors.push(error.message));
   const link = (name) => page.getByRole('link', { name });
-  const admin = link(/Administração/);
+  const admin = link(/^(Administração|Abrir painel)$/);
   const urn = link(/Entrar na urna/);
   const activate = async (target) => {
     if (mobile) return target.tap();
     // Percorre a ordem real de tabulação antes de acionar o cartão.
-    for (let i = 0; i < 6 && !(await target.evaluate((el) => el === document.activeElement)); i++)
+    for (let i = 0; i < 10 && !(await target.evaluate((el) => el === document.activeElement)); i++)
       await page.keyboard.press('Tab');
     await expect(target).toBeFocused();
     await page.keyboard.press('Enter');
@@ -66,6 +66,58 @@ async function visit(browser, mobile) {
   await home();
   await expect(link('Simular votação')).toHaveAttribute('href', '/urna/teste');
   await capture(page, 'entrada' + suffix);
+  await expect(link('Testar equipamento')).toHaveAttribute('href', '/validacao');
+  const button = (name) => page.getByRole('button', { name, exact: true });
+  const dialog = page.getByRole('dialog');
+  await expect(page.locator('main img')).toHaveJSProperty('complete', true);
+  expect(
+    await page.evaluate(() =>
+      performance.getEntriesByType('resource').some((r) => r.name.includes('/guia/')),
+    ),
+  ).toBe(false);
+  await activate(button('Como usar'));
+  await expect(dialog).toBeVisible();
+  await expect(page).toHaveURL(origin + '/#como-usar');
+  const slide = async (n, count) => {
+    await expect(dialog.getByText('Etapa ' + n + ' de ' + count, { exact: true })).toBeVisible();
+    await expect.poll(() => dialog.locator('img').evaluate((el) => el.naturalWidth)).toBeGreaterThan(0);
+  };
+  await slide(1, 4);
+  await capture(page, 'como-votar' + suffix);
+  await button('Ampliar imagem').click();
+  await expect(button('Reduzir imagem')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(button('Ampliar imagem')).toBeVisible();
+  for (let n = 2; n <= 4; n++) {
+    if (mobile) await button('Próxima etapa').tap();
+    else await page.keyboard.press('ArrowRight');
+    await slide(n, 4);
+  }
+  await expect(dialog.getByRole('link', { name: 'Entrar na urna' })).toHaveAttribute('href', '/urna');
+  await button('Organizar eleição').click();
+  await expect(page).toHaveURL(origin + '/#organizar');
+  await slide(1, 8);
+  await capture(page, 'como-organizar' + suffix);
+  for (let n = 2; n <= 8; n++) {
+    await button('Próxima etapa').click();
+    await slide(n, 8);
+  }
+  await expect(dialog.getByRole('link', { name: 'Administração' })).toHaveAttribute(
+    'href',
+    '/?acesso=entrar',
+  );
+  await button('Concluir guia').click();
+  await expect(dialog).toHaveCount(0);
+  await expect(page).toHaveURL(origin + '/');
+  await button('Sobre a Urna').click();
+  await expect(dialog.getByText(/Davi Cardoso/)).toBeVisible();
+  await page.goBack();
+  await expect(dialog).toHaveCount(0);
+  await page.goto(origin + '/#organizar', { waitUntil: 'networkidle' });
+  await slide(1, 8);
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await home();
   await activate(urn);
   await expect(page.getByText('Urna sem vínculo')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Conecte a urna' })).toBeVisible();
@@ -125,6 +177,12 @@ async function visit(browser, mobile) {
   await expect(page).toHaveURL(origin + '/painel');
   await home();
   await expect(admin).toHaveAttribute('href', '/painel');
+  await expect(admin).toHaveText('Abrir painel');
+  await button('Como usar').click();
+  await slide(1, 8);
+  await button('Fechar guia').click();
+  await expect(dialog).toHaveCount(0);
+  await home();
   await activate(admin);
   await expect(page).toHaveURL(origin + '/painel');
   await context.clearCookies();

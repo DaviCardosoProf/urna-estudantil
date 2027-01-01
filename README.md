@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://urna-estudantil-oficial.vercel.app/"><strong>Abrir a Urna</strong></a> ·
-  <a href="https://davicardosoprof.github.io/urna-estudantil/#como-usar">Guia visual</a> ·
+  <a href="https://urna-estudantil-oficial.vercel.app/#como-usar">Como usar</a> ·
   <a href="https://davicardosoprof.github.io/urna-estudantil/">Apresentação</a> ·
   <a href="https://urna-estudantil-oficial.vercel.app/validacao">Testar equipamento</a>
 </p>
@@ -26,6 +26,8 @@ Na eleição fictícia da Escola Horizonte, uma turma vota na biblioteca enquant
 [Ver o painel no celular](docs/painel-mob.png) · [Ver uma cédula com cinco chapas](docs/cedula.png)
 
 ## Da lista de estudantes ao primeiro voto
+
+Abra o [guia de organização da eleição](https://urna-estudantil-oficial.vercel.app/#organizar) para acompanhar as oito etapas no próprio aplicativo.
 
 1. **Cadastre a escola.** [Crie sua conta](https://urna-estudantil-oficial.vercel.app/?acesso=criar) e cole o código recebido por e-mail. Em **Estudantes**, importe a planilha da SED ou use o modelo em [Excel](https://urna-estudantil-oficial.vercel.app/modelo-estudantes.xlsx) ou [CSV](https://urna-estudantil-oficial.vercel.app/modelo-estudantes.csv). A Urna importa apenas os estudantes ativos da SED. Se faltar a turma, selecione ou crie uma na importação.
 2. **Prepare a eleição.** Confira as turmas, cadastre as chapas e escolha os emblemas. A Urna aplica as regras da escola. Ajuste a maioria, o desempate ou a votação com chapa única e use **Ver cédula** para ensaiar sem registrar votos.

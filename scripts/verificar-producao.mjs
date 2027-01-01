@@ -29,7 +29,9 @@ for (const path of ['/', '/?acesso=criar', '/?acesso=confirmar', '/urna']) {
       page.includes('Sua escolha.') &&
         page.includes('Administração') &&
         page.includes('Testar equipamento') &&
-        page.includes('https://davicardosoprof.github.io/urna-estudantil/#como-usar') &&
+        page.includes('Como usar') &&
+        page.includes('Sobre a Urna') &&
+        page.includes('/urna-inicio.svg') &&
         page.includes('Entrar na urna'),
     );
   if (path.includes('confirmar'))
@@ -49,6 +51,14 @@ for (const [path, title] of [
   assert.ok(r.headers.get('cache-control')?.includes('no-store'));
   assert.ok(!r.headers.get('set-cookie'));
   assert.ok((await r.text()).includes(title));
+}
+for (const [file, mime] of [
+  ['urna-inicio.svg', 'image/svg+xml'],
+  ['guia/inicio.png', 'image/png'],
+  ['guia/estudantes.png', 'image/png'],
+]) {
+  const asset = await probe('/' + file, 200, 'HEAD');
+  assert.ok(asset.headers.get('content-type')?.includes(mime));
 }
 const guide = await probe('/guia-das-seis-urnas.pdf');
 assert.ok(guide.headers.get('content-type')?.includes('application/pdf'));

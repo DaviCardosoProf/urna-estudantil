@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 610" fill="none">
+  <title>Urna Estudantil</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .check {stroke-dasharray: 160; animation: draw .65s .14s ease-out backwards}
+      use {animation: twinkle 1.5s ease-out backwards; transform-box: fill-box}
+      use:nth-of-type(even) {animation-delay: .3s}
+    }
+    @keyframes draw {from {stroke-dashoffset: 160} to {stroke-dashoffset: 0}}
+    @keyframes twinkle {from {opacity: .15} 55% {opacity: 1}}
+  </style>
+  <defs>
+    <linearGradient id="face" x1="0" x2=".95" y2="1">
+      <stop stop-color="#9895ff"/><stop offset=".5" stop-color="#6663ed"/><stop offset="1" stop-color="#4741cc"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="1" x2="1" y2=".2"><stop stop-color="#2a228f"/><stop offset="1" stop-color="#4941c3"/></linearGradient>
+    <linearGradient id="lid" x2=".65" y2="1"><stop stop-color="#dedfff"/><stop offset="1" stop-color="#9d9aff"/></linearGradient>
+    <linearGradient id="lip" x2="1" y2=".1"><stop stop-color="#8985ff"/><stop offset=".95" stop-color="#7974f7"/><stop offset="1" stop-color="#625be0"/></linearGradient>
+    <linearGradient id="slip" x1=".3" y1="0" x2=".8" y2="1"><stop stop-color="white"/><stop offset=".6" stop-color="#f8fbff"/><stop offset="1" stop-color="#dfe3ff"/></linearGradient>
+    <linearGradient id="seal" x1=".2" y1=".1" x2="1" y2="1"><stop stop-color="#16c7b3"/><stop offset="1" stop-color="#007e82"/></linearGradient>
+    <linearGradient id="halo" x2=".9" y2="1"><stop stop-color="#dddfff"/><stop offset=".55" stop-color="#ececff"/><stop offset="1" stop-color="#b6eee7"/></linearGradient>
+    <filter id="blur" x="-70%" y="-150%" width="240%" height="400%"><feGaussianBlur stdDeviation="17"/></filter>
+    <path id="star" d="M0-23C4-5 5-4 22 0 5 4 4 5 0 23-4 5-5 4-22 0-5-4-4-5 0-23"/>
+  </defs>
+  <circle cx="322" cy="303" r="249" fill="url(#halo)"/>
+  <circle cx="322" cy="303" r="273" stroke="#a4a9f2" stroke-opacity=".49" stroke-width="1.6" stroke-dasharray="3 9"/>
+  <ellipse cx="322" cy="315" rx="320" ry="111" transform="rotate(-28 322 315)" stroke="#fff" stroke-width="3"/>
+  <circle cx="322" cy="303" r="227" stroke="white" stroke-width="2" opacity=".66"/>
+  <ellipse cx="327" cy="502" rx="183" ry="24" fill="#2d2498" opacity=".28" filter="url(#blur)"/>
+  <path d="M125 284 407 321V493Q407 523 376 518L151 487Q125 484 125 458Z" fill="url(#face)"/>
+  <path d="M398 321 514 256V419Q514 442 496 453L393 515Q401 507 401 491Z" fill="url(#side)"/>
+  <path d="m126 310 273 35 115-67v24l-115 65-273-36Z" fill="#292489" opacity=".28"/>
+  <path d="M107 276Q107 270 115 266L232 209Q239 205 251 207L517 237Q534 239 534 248V279Q534 288 523 294L417 353Q408 358 394 356L121 322Q107 321 107 308Z" fill="url(#lip)"/>
+  <path d="M406 318 534 246V282Q534 289 522 295L416 354Q409 358 402 357L402 323Z" fill="#4c45ca"/>
+  <path d="M116 265 233 207Q241 203 254 205L520 235Q546 238 526 250L415 313Q407 318 392 316L119 282Q96 278 116 265Z" fill="url(#lid)" stroke="#cdcbff" stroke-width="2.5"/>
+  <path d="m191 255 39-18q3-2 10-1l206 24q9 1 2 5l-37 20q-5 3-13 2l-204-25q-12-2-3-7Z" fill="#8882f1"/>
+  <path d="m203 254 30-14 207 24-31 17Z" fill="#2e277e"/>
+  <path d="m251 259-46-125q-4-13 10-17l146-46q13-4 17 10l53 187-23 12Z" fill="#5148c8" opacity=".25"/>
+  <path d="m241 258-45-136q-5-15 10-20l142-48q17-6 22 11l55 206-17 9Z" fill="#b4bafb"/>
+  <path d="m236 258-45-139q-5-15 10-20l142-48q17-6 22 11l55 210-11 6Z" fill="url(#slip)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+  <path class="check" d="m248 174 47 26 39-91" stroke="url(#seal)" stroke-width="23" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="m198 257 210 25" stroke="#342e8f" stroke-width="6" stroke-linecap="round"/>
+  <path d="m211 410 38 42 68-65" stroke="#4135b3" stroke-opacity=".4" stroke-width="23" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="m211 405 38 42 68-65" stroke="#fff" stroke-width="23" stroke-linejoin="round" stroke-linecap="round"/>
+  <use href="#star" transform="translate(496 133) scale(1.5)" fill="#0bb3a1"/>
+  <use href="#star" transform="translate(119 169) scale(1.04)" fill="#7472f3"/>
+  <use href="#star" transform="translate(78 415) scale(.9)" fill="#09aca8"/>
+  <use href="#star" transform="translate(549 393) scale(.85)" fill="#8481ed"/>
+  <circle cx="559" cy="196" r="6.5" fill="#7774f0"/><circle cx="164" cy="101" r="5" fill="#2eb5b0"/>
+  <circle cx="79" cy="346" r="5" fill="#7774f0"/><circle cx="460" cy="510" r="5" fill="#7774f0"/>
+</svg>

@@ -20,6 +20,9 @@ static/*
 !static/escola.svg
 !static/urna-preparo.svg
 !static/urna-painel.svg
+!static/urna-inicio.svg
+!static/guia/
+!static/guia/*.png
 !static/modelo-estudantes.csv
 !static/modelo-estudantes.xlsx
 !static/guia-das-seis-urnas.pdf
